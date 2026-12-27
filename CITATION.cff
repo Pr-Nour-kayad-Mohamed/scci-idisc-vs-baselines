@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "idisc_vs_baselines: synthetic benchmark of the I_disc monitor"
+version: 0.1.0
+date-released: 2026-12-28
+license: MIT
+authors:
+  - family-names: Kayad
+    given-names: Mohamed Nour
+    orcid: "https://orcid.org/0009-0002-1443-7599"
+abstract: "Synthetic benchmark of the I_disc monitor (sorted profile B) against five baselines. Exploratory: synthetic data only, no claim of superiority, D3 revised post hoc. See RESERVE_benchmark.md."
