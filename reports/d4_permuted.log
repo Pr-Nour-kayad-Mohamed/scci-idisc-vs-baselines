@@ -1,0 +1,12 @@
+method | regime | mean AUROC | mean FPR@95
+Mahalanobis      fixed     1.0000 0.0000
+Mahalanobis      permuted  0.9868 0.0165
+Raw_JSD          fixed     0.9994 0.0005
+Raw_JSD          permuted  0.4356 1.0000
+I_disc_B_mirror  fixed     0.9484 0.3730
+I_disc_B_mirror  permuted  0.9484 0.3730
+Entropy          fixed     0.5701 1.0000
+Entropy          permuted  0.5701 1.0000
+Energy           fixed     0.5597 1.0000
+Energy           permuted  0.5597 1.0000
+SHA-256 reports/d4_permuted.csv 6b6e394afaba85a5611de2130add3970a179c06b523efb9639ad8a6917bd0e65
