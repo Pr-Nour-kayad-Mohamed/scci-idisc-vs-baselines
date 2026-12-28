@@ -19,6 +19,20 @@ I_disc_B est significativement meilleur qu'Entropy, Energy et Kalman, et signifi
 
 Seuils au 95e centile des scores ID de calibration. Taux de détection plus précoce : 0,49 ; 0,60 ; 0,57 ; 0,64 ; 0,68 (moyenne 0,596). Ce protocole a été révisé après observation des résultats (la première version, à seuils Clopper-Pearson, donnait 0 % de détection précoce) ; il n'est donc pas confirmatoire. Raw_JSD et Mahalanobis ne sont pas évalués sur D3.
 
+## D4 (indices permutés) : exploratoire, python_mirror
+
+Ajout en v0.1.1 : `scripts/run_d4_permuted.py` compare les scores sous ordre fixe et sous permutation aléatoire des indices du vocabulaire (miroir Python, sans binaire C, sans seuils Clopper-Pearson). Résultats dans `reports/d4_permuted.csv`, non comparables à `reports/summary.csv`. Conçu après lecture des résultats v0.1.0 (voir RESERVE_benchmark.md, section 7).
+
+| Méthode | AUROC fixed | AUROC permuted |
+|---|---|---|
+| Mahalanobis | 1,0000 | 0,9868 |
+| Raw_JSD | 0,9994 | 0,4356 (score inversé) |
+| I_disc_B (miroir) | 0,9484 | 0,9484 |
+| Entropy | 0,5701 | 0,5701 |
+| Energy | 0,5597 | 0,5597 |
+
+Les scores triés sont invariants par construction ; Mahalanobis ne s'effondre pas. Aucune preuve Frama-C/WP n'est fournie dans cette version.
+
 ## Limites
 
 - Calibration Clopper-Pearson : sélection in-sample sur 100 quantiles, non corrigée de la multiplicité.
