@@ -40,3 +40,12 @@
 
 ## 6. Révision post hoc de D3
 Le protocole D3 a été modifié après observation des résultats : la première version (seuils Clopper-Pearson) donnait 0 % de détection précoce parce que le seuil d'entropie rejetait 100 % des exemples ID. Les seuils ont ensuite été fixés au 95e centile des scores ID de calibration. Ce choix n'a pas été pré-enregistré ; les résultats D3 sont donc exploratoires et non confirmatoires.
+
+## 7. D4 : régime à indices permutés (python_mirror, post hoc)
+
+- D4 a été conçu après lecture des résultats de v0.1.0, à titre exploratoire et non confirmatoire.
+- Les valeurs de `reports/d4_permuted.csv` proviennent d'un miroir Python (source=python_mirror) : aucun binaire C n'a été exécuté, aucun seuil Clopper-Pearson n'est appliqué. Elles ne sont pas comparables aux valeurs de `reports/summary.csv` (v0.1.0).
+- Résultats moyens sur 5 graines (AUROC fixed → permuted) : Mahalanobis 1,0000 → 0,9868 ; Raw_JSD 0,9994 → 0,4356 (score inversé) ; I_disc_B miroir 0,9484 → 0,9484 ; Entropy 0,5701 → 0,5701 ; Energy 0,5597 → 0,5597.
+- Mahalanobis ne s'effondre pas sous permutation : la somme des logits reste invariante et informative.
+- L'invariance du miroir I_disc_B est exacte par construction (permutation tirée avec un générateur séparé) ; elle ne démontre rien sur des logits de LLM réels.
+- Les contrats ACSL ne figurent pas dans cette version ; aucune preuve Frama-C/WP n'a été exécutée.
