@@ -50,6 +50,8 @@ Tag Git : `bench-idisc-v0.1.0`, commit `e372368`.
 
 Version 0.1.0 : https://doi.org/10.5281/zenodo.25700903 (DOI toutes versions : https://doi.org/10.5281/zenodo.25700902).
 
+Version 0.1.1 : https://doi.org/10.5281/zenodo.25702614 (tag Git bench-idisc-v0.1.1, commit d621a29). SHA-256 de l'archive scci-idisc-vs-baselines-bench-idisc-v0.1.1.zip : ab0ff61079c1792ed8c164e147e0ab90a44a500e9b2ae3857e622d88d9bfed81. Le DOI toutes versions reste https://doi.org/10.5281/zenodo.25700902.
+
 ## Licence
 
 MIT (voir `LICENSE`). Citation : voir `CITATION.cff`.
