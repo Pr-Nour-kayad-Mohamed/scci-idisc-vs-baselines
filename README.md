@@ -1,0 +1,41 @@
+# idisc_vs_baselines : banc synthétique du moniteur I_disc
+
+**Statut : note de travail exploratoire (Draft / Scope-limited).** Données synthétiques uniquement. Hors noyau figé SCCI-CORE (v1.4). Aucune revendication de supériorité de I_disc_B n'est faite. Voir `RESERVE_benchmark.md`.
+
+## Résultats (moyenne sur 5 graines : 42, 1337, 2026, 7777, 9001)
+
+| Méthode | AUROC | FPR@95 |
+|---|---|---|
+| Mahalanobis | 1,000 | 0,000 |
+| Raw_JSD (non trié) | 0,9996 | 0,0007 |
+| I_disc_B (profil trié) | 0,931 | 0,511 |
+| Kalman_Innov | 0,872 | 0,722 |
+| Entropy | 0,584 | 1,000 |
+| Energy | 0,570 | 1,000 |
+
+I_disc_B est significativement meilleur qu'Entropy, Energy et Kalman, et significativement moins bon que Raw_JSD et Mahalanobis. Le profil B est trié (il ignore l'ordre des tokens) ; le jeu synthétique a une base d'ordre fixe, ce qui avantage les méthodes sensibles à l'ordre.
+
+## D3 (délai d'alerte face à l'entropie) : exploratoire
+
+Seuils au 95e centile des scores ID de calibration. Taux de détection plus précoce : 0,49 ; 0,60 ; 0,57 ; 0,64 ; 0,68 (moyenne 0,596). Ce protocole a été révisé après observation des résultats (la première version, à seuils Clopper-Pearson, donnait 0 % de détection précoce) ; il n'est donc pas confirmatoire. Raw_JSD et Mahalanobis ne sont pas évalués sur D3.
+
+## Limites
+
+- Calibration Clopper-Pearson : sélection in-sample sur 100 quantiles, non corrigée de la multiplicité.
+- Latence : `scci_lock_step` seul, hors extraction de logits ; `reports/summary.csv` n'est pas reproductible à l'octet près.
+
+## Contenu et intégrité
+
+`scci_monitor_gate.h`, `src/`, `scripts/run_benchmark.py`, `reports/summary.csv`, `RESERVE_benchmark.md`. Vérification : `sha256sum -c manifest.sha256`.
+
+SHA-256 de l'archive `scci-idisc-vs-baselines-bench-idisc-v0.1.0.zip` : ca43c257ccd2f93d366a2099bdc8a06b9525ecb608a7da1cacadc5cf3c3da174.
+
+Tag Git : `bench-idisc-v0.1.0`, commit `e372368`.
+
+## Archive
+
+Version 0.1.0 : https://doi.org/10.5281/zenodo.25700903 (DOI toutes versions : https://doi.org/10.5281/zenodo.25700902).
+
+## Licence
+
+MIT (voir `LICENSE`). Citation : voir `CITATION.cff`.
